@@ -64,3 +64,10 @@ $ forge --help
 $ anvil --help
 $ cast --help
 ```
+
+### Offline signature verification
+
+After fetching the pinned submodules and Solidity 0.8.26, run forge test
+--offline. The test deploys the actual verifier in Foundry and checks the
+fixed signed batch, an unexpected signer, a changed timestamp and a changed
+volatility value. It uses an in-process chain.

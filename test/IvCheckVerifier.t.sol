@@ -102,6 +102,14 @@ contract IvCheckVerifierTest is Test {
         address signer = address(0x47ebFBAda4d85Dac6b9018C0CE75774556A8243f);
         bool isValid = verifier.verifyData(data, sig, signer);
 
-        assertTrue(isValid, "Signature should be invalid");
+        assertTrue(isValid, "The signed fixture must verify");
+        assertFalse(verifier.verifyData(data, sig, address(0x1234)), "Unexpected signer passed");
+
+        data.timestamp += 1;
+        assertFalse(verifier.verifyData(data, sig, signer), "Changed timestamp passed");
+
+        data.timestamp -= 1;
+        data.values[0].v[0] += 1;
+        assertFalse(verifier.verifyData(data, sig, signer), "Changed volatility passed");
     }
 }
